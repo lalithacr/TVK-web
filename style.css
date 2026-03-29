@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  background: #c12933;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* 🌟 Navbar */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(102, 5, 5, 0.95);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+nav .logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #d4a373;
+  letter-spacing: 1px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: #771717;
+}
+
+/* 🏠 Header */
+header {
+  height: 100vh;
+  background: linear-gradient(to bottom right, #fff3e6, #fff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  padding: 0 20px;
+}
+
+.header-content h1 {
+  font-size: 3em;
+  color: #d4a373;
+  animation: fadeInDown 1s ease;
+}
+
+.header-content p {
+  margin-top: 10px;
+  font-size: 1.2em;
+  color: #555;
+  animation: fadeInUp 1s ease;
+}
+
+.btn {
+  margin-top: 25px;
+  background: #d4a373;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #b5835a;
+  transform: scale(1.05);
+}
+
+#searchBar {
+  width: 60%;
+  padding: 12px 20px;
+  margin: 20px auto;
+  display: block;
+  border-radius: 25px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+#searchBar:focus {
+  border-color: #ff6600;
+  box-shadow: 0 0 8px rgba(255, 102, 0, 0.5);
+}
+
+/* 🍛 Menu Section */
+.menu {
+  padding: 80px 30px;
+  text-align: center;
+}
+
+.menu h2 {
+  font-size: 2em;
+  color: #d4a373;
+  margin-bottom: 40px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* 🍽️ Menu Item Cards */
+.item {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.item.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.item:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.item h3 {
+  color: #d4a373;
+  font-size: 1.3em;
+  margin-bottom: 10px;
+}
+
+.item ul {
+  list-style: none;
+  color: #444;
+  text-align: left;
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.feedback {
+  text-align: center;
+  margin: 40px;
+}
+
+.feedback input,
+.feedback textarea {
+  width: 60%;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.feedback button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #ff6600;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.feedback button:hover {
+  background-color: #e05500;
+}
+
+/* 📞 Contact */
+.contact {
+  background: #fff6ee;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.contact h2 {
+  color: #d4a373;
+  margin-bottom: 20px;
+}
+
+.contact p {
+  color: #555;
+  font-size: 1em;
+  line-height: 1.8;
+}
+
+/* 🌿 Footer */
+footer {
+  background: #222;
+  color: #f8f8f8;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9em;
+}
+
+/* 🟢 Floating Order Button */
+.order-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #25D366;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.order-btn:hover {
+  transform: scale(1.1);
+}
+
+/* ✨ Animations */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  nav { padding: 10px 20px; }
+  .header-content h1 { font-size: 2em; }
+  .menu h2 { font-size: 1.6em; }
+  .order-btn { bottom: 15px; right: 15px; }
+}

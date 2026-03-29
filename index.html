@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thallu Vandi Kadai</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- 🌟 Navigation -->
+  <nav>
+    <div class="logo">Thallu Vandi Kadai</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🏠 Header -->
+  <header id="home">
+    <div class="header-content">
+      <h1>🍴 Thallu Vandi Kadai 🍴</h1>
+      <p>Where Taste Meets Tradition 💖</p>
+      <a href="#menu" class="btn">Explore Menu</a>
+    </div>
+  </header>
+  <input type="text" id="searchBar" placeholder="What are you hungry for?" onkeyup="searchFood()">
+
+  <!-- 🍛 Menu Section -->
+  <section id="menu" class="menu">
+    <h2>✨ Our Signature Dishes ✨</h2>
+    <div class="menu-grid">
+      
+      <div class="item fade-in">
+        <h3>VARIETY RICE</h3>
+        <ul>
+          <li>Empty Biryani - ₹50</li>
+          <li>Chicken Biryani - ₹80</li>
+          <li>Sambar Rice - ₹40</li>
+          <li>Curd Rice - ₹30</li>
+          <li>Tomato Rice - ₹30</li>
+          <li>Lemon Rice - ₹30</li>
+          <li>Chilli Biryani - ₹60</li>
+          <li>Lollipop Biryani - ₹100</li>
+          <li>Leg Biryani - ₹100</li>
+        </ul>
+      </div>
+
+      <div class="item fade-in">
+        <h3>STARTERS</h3>
+        <ul>
+          <li>Chicken Gravy - ₹60</li>
+          <li>Egg Gravy - ₹20</li>
+          <li>Chilli Chicken - ₹50</li>
+          <li>Leg Piece - ₹50</li>
+          <li>Lollipop - ₹50</li>
+        </ul>
+      </div>
+
+      <div class="item fade-in">
+        <h3>VARIETY DOSA</h3>
+        <ul>
+          <li>Plain Dosa - ₹15</li>
+          <li>Chicken Dosa - ₹40</li>
+          <li>Egg Dosa - ₹30</li>
+          <li>Butter Dosa - ₹30</li>
+          <li>Paneer Dosa - ₹40</li>
+          <li>Masala Dosa - ₹30</li>
+          <li>Mushroom Dosa - ₹30</li>
+          <li>Podi Dosa - ₹30</li>
+          <li>Butter Podi Dosa - ₹40</li>
+          <li>Onion Dosa - ₹30</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="feedback">
+  <h2>💬 Customer Feedback</h2>
+  
+  <input type="text" id="name" placeholder="Your Name">
+
+  <!-- ⭐ ADD RATING HERE -->
+  <select id="rating">
+    <option value="">Rate us ⭐</option>
+    <option>⭐</option>
+    <option>⭐⭐</option>
+    <option>⭐⭐⭐</option>
+    <option>⭐⭐⭐⭐</option>
+    <option>⭐⭐⭐⭐⭐</option>
+  </select>
+
+  <textarea id="message" placeholder="Share your experience..."></textarea>
+  
+  <button onclick="submitFeedback()">Submit</button>
+
+  <div id="response"></div>
+</section>
+
+  <!-- 📞 Contact Section -->
+  <section id="contact" class="contact">
+    <h2>📞 Contact Us</h2>
+    <p><i class="fas fa-phone-alt"></i> +91 7667296797 , +91 9597474418</p>
+    <p><i class="fas fa-map-marker-alt"></i> Udayampalayam Rd, Gounder Mills, Coimbatore, Tamil Nadu - 641029</p>
+  </section>
+
+  <!-- 🌿 Footer -->
+  <footer>
+    <p>🌿 Taste the Love in Every Bite | © 2025 Thallu Vandi Kadai 🌿</p>
+  </footer>
+
+  <!-- 🟢 Floating Order Button -->
+  <a href="https://wa.me/917667296797" class="order-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i> Order Now
+  </a>
+
+  <!-- ✨ Scroll Animation Script -->
+  <script>
+// Fade-in animation
+const fadeElements = document.querySelectorAll('.fade-in');
+
+const appearOptions = { threshold: 0.3 };
+
+const appearOnScroll = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('visible');
+    observer.unobserve(entry.target);
+  });
+}, appearOptions);
+
+// 🔥 IMPORTANT (you missed this)
+fadeElements.forEach(el => {
+  appearOnScroll.observe(el);
+});
+
+
+// 🔍 Search Function
+function searchFood() {
+  let input = document.getElementById("searchBar").value.toLowerCase();
+  let cards = document.querySelectorAll(".item");
+
+  cards.forEach(card => {
+    let text = card.textContent.toLowerCase();
+    if (text.includes(input)) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+</script>
+
+    
+  </script>
+</body>
+</html>
