@@ -80,25 +80,30 @@
   </section>
 
   <section class="feedback">
-  <h2>💬 Customer Feedback</h2>
-  
-  <input type="text" id="name" placeholder="Your Name">
+  <div class="feedback-container">
+    
+    <h2>💬 Customer Feedback</h2>
 
-  <!-- ⭐ ADD RATING HERE -->
-  <select id="rating">
-    <option value="">Rate us ⭐</option>
-    <option>⭐</option>
-    <option>⭐⭐</option>
-    <option>⭐⭐⭐</option>
-    <option>⭐⭐⭐⭐</option>
-    <option>⭐⭐⭐⭐⭐</option>
-  </select>
+    <form>
+      <div class="input-row">
+        <input type="text" placeholder="Your Name" required>
 
-  <textarea id="message" placeholder="Share your experience..."></textarea>
-  
-  <button onclick="submitFeedback()">Submit</button>
+        <select required>
+          <option value="">Rate us ⭐</option>
+          <option>⭐</option>
+          <option>⭐⭐</option>
+          <option>⭐⭐⭐</option>
+          <option>⭐⭐⭐⭐</option>
+          <option>⭐⭐⭐⭐⭐</option>
+        </select>
+      </div>
 
-  <div id="response"></div>
+      <textarea placeholder="Share your experience..." rows="4" required></textarea>
+
+      <button type="submit">🚀 Submit</button>
+    </form>
+
+  </div>
 </section>
 
   <!-- 📞 Contact Section -->
